@@ -22,6 +22,8 @@ import BlogDetails3 from './pages/BlogDetails3'
 import Contact from './pages/Contact'
 import PMC from './pages/PMC'
 import Sitemap from './pages/Sitemap'
+import PrivacyPolicy from './pages/PrivacyPolicy'
+import TermsAndConditions from './pages/TermsAndConditions'
 
 
 function ScriptLoader() {
@@ -102,6 +104,8 @@ function App() {
           <Route path="/blog-details-3" element={<BlogDetails3 />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/sitemap" element={<Sitemap />} />
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
         </Routes>
       </BrowserRouter>
     </HelmetProvider>

@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
@@ -25,6 +26,8 @@ export default function Contact() {
   const [serverError, setServerError] = useState('');
   const [captchaToken, setCaptchaToken] = useState('');
   const [captchaError, setCaptchaError] = useState('');
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [termsError, setTermsError] = useState('');
   const captchaRef = useRef(null);
 
   useEffect(() => {
@@ -53,6 +56,7 @@ export default function Contact() {
     e.preventDefault();
     setServerError('');
     setCaptchaError('');
+    setTermsError('');
 
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
       return;
@@ -60,6 +64,11 @@ export default function Contact() {
 
     if (!captchaToken) {
       setCaptchaError("Please check the 'I'm not a robot' box.");
+      return;
+    }
+
+    if (!agreedToTerms) {
+      setTermsError('Please agree to the Privacy Policy and Terms & Conditions.');
       return;
     }
 
@@ -97,6 +106,8 @@ export default function Contact() {
         });
         setCaptchaToken('');
         setCaptchaError('');
+        setAgreedToTerms(false);
+        setTermsError('');
         captchaRef.current?.reset();
       } else {
         setServerError(data.message || 'Failed to send message. Please try again.');
@@ -404,6 +415,45 @@ export default function Contact() {
                             }}
                             error={captchaError}
                           />
+                        </div>
+
+                        {/* Privacy Policy & Terms Checkbox */}
+                        <div className="col-12">
+                          <div className="contact-terms-wrapper">
+                            <label className="contact-terms-label">
+                              <input
+                                type="checkbox"
+                                className="contact-terms-checkbox"
+                                checked={agreedToTerms}
+                                onChange={(e) => {
+                                  setAgreedToTerms(e.target.checked);
+                                  if (e.target.checked && termsError) {
+                                    setTermsError('');
+                                  }
+                                }}
+                              />
+                              <span
+                                className={`contact-terms-box ${agreedToTerms ? 'checked' : ''}`}
+                                aria-hidden="true"
+                              >
+                                {agreedToTerms && <LuCheck className="contact-terms-check-icon" />}
+                              </span>
+                              <span className="contact-terms-text">
+                                I have read and agree to the{' '}
+                                <Link to="/privacy-policy" className="contact-terms-link">
+                                  Privacy Policy
+                                </Link>{' '}
+                                and{' '}
+                                <Link to="/terms-and-conditions" className="contact-terms-link">
+                                  Terms &amp; Conditions
+                                </Link>
+                                .
+                              </span>
+                            </label>
+                            {termsError && (
+                              <div className="contact-terms-error">{termsError}</div>
+                            )}
+                          </div>
                         </div>
 
                         {/* Server Error Alert if any */}

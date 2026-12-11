@@ -92,9 +92,9 @@ export default function Footer() {
             © 2026 All Rights Reserved <span className="brand-orange">Gargi Engineering Services</span>
           </p>
           <div className="bottom-links">
-            <a href="/about">Privacy Policy</a>
+            <a href="/privacy-policy">Privacy Policy</a>
             <span className="divider">|</span>
-            <a href="/about">Terms & Conditions</a>
+            <a href="/terms-and-conditions">Terms & Conditions</a>
             <span className="divider">|</span>
             <a href="/sitemap">Sitemap</a>
           </div>
