@@ -1,5 +1,4 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
@@ -26,7 +25,8 @@ export default function Contact() {
   const [serverError, setServerError] = useState('');
   const [captchaToken, setCaptchaToken] = useState('');
   const [captchaError, setCaptchaError] = useState('');
-  const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [consentData, setConsentData] = useState(false);
+  const [consentMarketing, setConsentMarketing] = useState(false);
   const [termsError, setTermsError] = useState('');
   const captchaRef = useRef(null);
 
@@ -67,8 +67,8 @@ export default function Contact() {
       return;
     }
 
-    if (!agreedToTerms) {
-      setTermsError('Please agree to the Privacy Policy and Terms & Conditions.');
+    if (!consentData) {
+      setTermsError('Please consent to the processing of your personal data.');
       return;
     }
 
@@ -80,7 +80,7 @@ export default function Contact() {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({ ...formData, captchaToken }),
+        body: JSON.stringify({ ...formData, captchaToken, consentMarketing }),
       });
 
       let data = {};
@@ -106,7 +106,8 @@ export default function Contact() {
         });
         setCaptchaToken('');
         setCaptchaError('');
-        setAgreedToTerms(false);
+        setConsentData(false);
+        setConsentMarketing(false);
         setTermsError('');
         captchaRef.current?.reset();
       } else {
@@ -417,39 +418,50 @@ export default function Contact() {
                           />
                         </div>
 
-                        {/* Privacy Policy & Terms Checkbox */}
+                        {/* Consent Checkboxes */}
                         <div className="col-12">
                           <div className="contact-terms-wrapper">
                             <label className="contact-terms-label">
                               <input
                                 type="checkbox"
                                 className="contact-terms-checkbox"
-                                checked={agreedToTerms}
+                                checked={consentData}
                                 onChange={(e) => {
-                                  setAgreedToTerms(e.target.checked);
+                                  setConsentData(e.target.checked);
                                   if (e.target.checked && termsError) {
                                     setTermsError('');
                                   }
                                 }}
                               />
                               <span
-                                className={`contact-terms-box ${agreedToTerms ? 'checked' : ''}`}
+                                className={`contact-terms-box ${consentData ? 'checked' : ''}`}
                                 aria-hidden="true"
                               >
-                                {agreedToTerms && <LuCheck className="contact-terms-check-icon" />}
+                                {consentData && <LuCheck className="contact-terms-check-icon" />}
                               </span>
                               <span className="contact-terms-text">
-                                I have read and agree to the{' '}
-                                <Link to="/privacy-policy" className="contact-terms-link">
-                                  Privacy Policy
-                                </Link>{' '}
-                                and{' '}
-                                <Link to="/terms-and-conditions" className="contact-terms-link">
-                                  Terms &amp; Conditions
-                                </Link>
-                                .
+                                I consent to the processing of my personal data for the purpose of responding to my enquiry.
                               </span>
                             </label>
+
+                            <label className="contact-terms-label">
+                              <input
+                                type="checkbox"
+                                className="contact-terms-checkbox"
+                                checked={consentMarketing}
+                                onChange={(e) => setConsentMarketing(e.target.checked)}
+                              />
+                              <span
+                                className={`contact-terms-box ${consentMarketing ? 'checked' : ''}`}
+                                aria-hidden="true"
+                              >
+                                {consentMarketing && <LuCheck className="contact-terms-check-icon" />}
+                              </span>
+                              <span className="contact-terms-text">
+                                I agree to receive newsletters, promotional communications and company updates. (Optional)
+                              </span>
+                            </label>
+
                             {termsError && (
                               <div className="contact-terms-error">{termsError}</div>
                             )}
